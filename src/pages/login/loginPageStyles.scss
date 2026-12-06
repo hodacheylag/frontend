@@ -1,0 +1,34 @@
+@import '../../styles/variables.scss';
+
+.login-page {
+  &__form {
+    min-width: 450px;
+    min-height: 250px;
+    border-radius: 4px;
+    box-shadow: 0 0 6px 0px $color-underlay;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__title {
+    font-size: 24px;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__fields {
+    margin-bottom: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1,12 +1,19 @@
 import React from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { LoginPage } from './pages/login';
+import { RegistrationPage } from './pages/registration';
+import { NoPermissionsPage } from './pages/noPermissions';
+import { RoutesPaths } from './constants/commonConstants';
 import './styles/globalStyles.scss';
 
 export const App: React.FC = () => {
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>CRM для клиентов</h1>
-      <p>Фронтенд готов к работе</p>
-    </div>
+    <Routes>
+      <Route path={RoutesPaths.Login} element={<LoginPage />} />
+      <Route path={RoutesPaths.Registration} element={<RegistrationPage />} />
+      <Route path={RoutesPaths.NoPermissions} element={<NoPermissionsPage />} />
+      <Route path="*" element={<LoginPage />} />
+    </Routes>
   );
 };
 
