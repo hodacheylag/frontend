@@ -4,3 +4,4 @@ export { UserMenu } from './userMenu';
 export { Dialog } from './dialog';
 export { InteractionList } from './interactionsList';
 export { FilesList } from './filesList';
+export { DropDown } from './dropDown';

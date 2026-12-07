@@ -1,0 +1,22 @@
+@import '../../styles/variables.scss';
+
+.drop-down {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+
+  &__lbl {
+    color: $color-lbl;
+    font-size: 14px;
+  }
+
+  &__select {
+    border: none;
+    border-bottom: 1px solid $color-blue;
+    outline: none;
+    padding: 4px 0;
+    font-size: 14px;
+    background: transparent;
+  }
+}

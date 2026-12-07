@@ -6,8 +6,9 @@ import { FilesList } from '../../components/filesList';
 import { Button } from '../../components/button';
 import { Dialog } from '../../components/dialog';
 import { TextField } from '../../components/textField';
+// import { DropDown } from '../../components/dropDown'; // <-- если создал DropDown
 import { useAppDispatch, useAppSelector } from '../../hooks/reduxToolkitHooks';
-import { getClientById } from '../../services/clientService';
+import { getClientById, getClients } from '../../services/clientService'; // <-- добавил getClients
 import { 
   getClientInteractions, 
   addInteraction, 
@@ -18,7 +19,7 @@ import {
 } from '../../services';
 import { clearInteractions, setFiles } from '../../store/slices';
 import { RoutesPaths } from '../../constants/commonConstants';
-import { Interaction, ClientFile } from '../../types/models';
+import { Interaction } from '../../types/models';
 import { format } from 'date-fns';
 import { FilesApi } from '../../api';
 import './clientDetailPageStyles.scss';
@@ -34,11 +35,12 @@ export const ClientDetailPage: FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const fileInputRef = useRef<HTMLInputElement>(null); // <-- useRef теперь внутри компонента
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [showDialog, setShowDialog] = useState(false);
   const [actionMode, setActionMode] = useState<'create' | 'edit'>('create');
   const [selectedInteraction, setSelectedInteraction] = useState<Interaction | null>(null);
+  const [selectedInteractionId, setSelectedInteractionId] = useState<number | null>(null); // <-- для привязки файла
 
   const [type, setType] = useState('Звонок');
   const [description, setDescription] = useState('');
@@ -52,13 +54,17 @@ export const ClientDetailPage: FC = () => {
       navigate(`/${RoutesPaths.Login}`);
       return;
     }
-    dispatch(getClientInteractions(clientId));
-    // Загружаем данные клиента, чтобы получить актуальный список файлов
+    // Загружаем клиентов, если их ещё нет
+    if (clients.length === 0) {
+      dispatch(getClients());
+    }
     dispatch(getClientById(clientId));
+    dispatch(getClientInteractions(clientId));
+
     return () => {
       dispatch(clearInteractions());
     };
-  }, [accessToken, clientId, dispatch, navigate]);
+  }, [accessToken, clientId, dispatch, navigate, clients.length]);
 
   useEffect(() => {
     if (client?.files) {
@@ -127,11 +133,14 @@ export const ClientDetailPage: FC = () => {
   };
 
   const fileSelectHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log('fileSelectHandler сработал, файл:', e.target.files?.[0]);
     const file = e.target.files?.[0];
     if (file) {
-      dispatch(uploadFile({ clientId, file })).then(() => {
-        dispatch(getClientById(clientId)); // обновляем клиента, чтобы получить новые файлы
+      dispatch(uploadFile({ 
+        clientId, 
+        file, 
+        interactionId: selectedInteractionId // <-- передаем выбранное взаимодействие
+      })).then(() => {
+        dispatch(getClientById(clientId));
       });
       e.target.value = '';
     }
@@ -200,6 +209,17 @@ export const ClientDetailPage: FC = () => {
             <h3>Файлы</h3>
             {canEdit && <Button text="Загрузить файл" onClick={uploadFileHandler} type="primary" />}
           </div>
+
+          {/* Выбор взаимодействия для привязки файла
+          <DropDown
+            label="Привязать к взаимодействию (необязательно)"
+            items={interactions.map((i) => ({
+              text: `${i.type} — ${format(new Date(i.interactionDate), 'dd.MM.yyyy HH:mm')}`,
+              value: i.id.toString()
+            }))}
+            selectedChanged={(val) => setSelectedInteractionId(val ? Number(val) : null)}
+          /> */}
+
           <input
             type="file"
             ref={fileInputRef}

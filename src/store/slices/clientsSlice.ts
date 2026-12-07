@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Client } from '../../types/models';
-import { getClients, addClient, editClient, deleteClient } from '../../services/clientService';
+import { getClients, addClient, editClient, deleteClient, getClientById } from '../../services/clientService';
 
 const NAME = 'clients';
 
@@ -39,6 +39,16 @@ const clientsSlice = createSlice({
       })
       .addCase(deleteClient.fulfilled, (state, action) => {
         state.clients = action.payload;
+        state.loading = false;
+        state.clientsError = undefined;
+      })
+      .addCase(getClientById.fulfilled, (state, action) => {
+        const index = state.clients.findIndex(c => c.id === action.payload.id);
+        if (index !== -1) {
+          state.clients[index] = action.payload;
+        } else {
+          state.clients.push(action.payload);
+        }
         state.loading = false;
         state.clientsError = undefined;
       })
