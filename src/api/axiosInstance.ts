@@ -2,7 +2,7 @@ import axios from 'axios';
 
 export const AxiosInstance = (accessToken: string = '') => {
   const axiosInstance = axios.create({
-    baseURL: 'http://localhost:8080/api',
+    baseURL: process.env.REACT_APP_API_URL || 'http://localhost:8080/api',
     headers: {
       'Content-Type': 'application/json',
       'Access-Control-Allow-Origin': 'true',
