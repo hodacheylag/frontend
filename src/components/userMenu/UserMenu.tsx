@@ -1,6 +1,7 @@
 import { FC, useState } from 'react';
 import classnames from 'classnames';
 import { UserMenuProps } from './UserMenuProps';
+import { UserIcon } from '../../assets/icons';
 import './userMenuStyles.scss';
 
 export const UserMenu: FC<UserMenuProps> = ({ items }) => {
@@ -13,7 +14,7 @@ export const UserMenu: FC<UserMenuProps> = ({ items }) => {
   return (
     <div className="user-menu">
       <div className="user-menu__icon" onClick={showMenuHandler}>
-        👤
+        <UserIcon width={40} height={40} color="#1e5fda" />
       </div>
       {show && (
         <>

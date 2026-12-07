@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { format } from 'date-fns';
 import { FilesListProps } from './FilesListProps';
 import './filesListStyles.scss';
+import { DeleteIcon, DownloadIcon } from '../../assets/icons';
 
 export const FilesList: FC<FilesListProps> = ({
   filesList,
@@ -24,9 +25,9 @@ export const FilesList: FC<FilesListProps> = ({
             </div>
           </div>
           <div className="files-list__actions">
-            <button onClick={() => onDownload(file.id, file.displayName)}>⬇️</button>
+            <DownloadIcon width={28} height={28} onClick={() => onDownload(file.id, file.displayName)} />
             {canDelete && onDelete && (
-              <button onClick={() => onDelete(file.id)}>🗑️</button>
+              <DeleteIcon width={28} height={28} onClick={() => onDelete(file.id)} />
             )}
           </div>
         </div>

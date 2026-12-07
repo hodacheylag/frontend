@@ -5,6 +5,7 @@ import { UserMenu } from '../../userMenu';
 import { useAppDispatch, useAppSelector } from '../../../hooks/reduxToolkitHooks';
 import { logOut } from '../../../store/slices/userSlice';
 import { RoutesPaths } from '../../../constants/commonConstants';
+import { LogoIcon } from '../../../assets/icons';
 import './layoutStyles.scss';
 
 export const Layout: FC<LayoutProps> = ({ children, title = 'CRM для клиентов' }) => {
@@ -31,7 +32,9 @@ export const Layout: FC<LayoutProps> = ({ children, title = 'CRM для клие
   return (
     <div className="layout">
       <div className="layout__header">
-        <div className="layout__logo">📇</div>
+        <div className="layout__logo">
+          <LogoIcon width={32} height={32} color="#FFFFFF" />
+        </div>
         <div className="layout__title">{title}</div>
         <div className="layout__user-menu">
           <UserMenu items={menuItems} />

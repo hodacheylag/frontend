@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { format } from 'date-fns';
 import { InteractionListProps } from './InteractionListProps';
+import { DeleteIcon, EditIcon } from '../../assets/icons';
 import './interactionListStyles.scss';
 
 export const InteractionList: FC<InteractionListProps> = ({
@@ -27,8 +28,8 @@ export const InteractionList: FC<InteractionListProps> = ({
           </div>
           {canEdit && (
             <div className="interaction-list__actions">
-              <button onClick={() => onEdit && onEdit(interaction)}>✏️</button>
-              <button onClick={() => onDelete && onDelete(interaction.id)}>🗑️</button>
+              <EditIcon width={32} height={32} onClick={() => onEdit && onEdit(interaction)}/>
+              <DeleteIcon width={32} height={32} onClick={() => onDelete && onDelete(interaction.id)} />
             </div>
           )}
         </div>

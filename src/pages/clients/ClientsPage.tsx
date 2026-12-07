@@ -8,6 +8,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks/reduxToolkitHooks';
 import { getClients, addClient, editClient, deleteClient } from '../../services';
 import { RoutesPaths } from '../../constants/commonConstants';
 import { Client } from '../../types/models';
+import { EditIcon, DeleteIcon } from '../../assets/icons';
 import './clientsPageStyles.scss';
 
 export const ClientsPage: FC = () => {
@@ -114,10 +115,10 @@ export const ClientsPage: FC = () => {
                   <div className="clients-page__actions">
                     <button onClick={() => navigate(`/${RoutesPaths.Clients}/${client.id}`)}>👁️</button>
                     {canEdit && (
-                      <button onClick={() => openEditDialog(client)}>✏️</button>
+                      <EditIcon width={28} height={28} onClick={() => openEditDialog(client)}/>
                     )}
                     {role === 'admin' && (
-                      <button onClick={() => deleteHandler(client.id)}>🗑️</button>
+                      <DeleteIcon width={28} height={28} onClick={() => deleteHandler(client.id)}/>
                     )}
                   </div>
                 </td>
