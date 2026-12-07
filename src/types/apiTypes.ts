@@ -43,3 +43,8 @@ export interface UpdateInteractionRequestDto {
   result: string;
   interactionDate: string;
 }
+
+export interface SetRoleRequestDto {
+  userId: number;
+  roleName: 'admin' | 'manager' | 'viewer';
+}

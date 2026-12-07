@@ -31,3 +31,9 @@ export interface ClientFile {
   systemName: string;
   uploadedAt: string;
 }
+
+export interface UserDto {
+  id: number;
+  login: string;
+  role: 'admin' | 'manager' | 'viewer';
+}

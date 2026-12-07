@@ -1,0 +1,33 @@
+@import '../../styles/variables.scss';
+
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__empty {
+    color: $color-lbl;
+    font-style: italic;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: $color-white;
+    box-shadow: $shadow;
+    border-radius: 4px;
+  }
+
+  &__info {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}

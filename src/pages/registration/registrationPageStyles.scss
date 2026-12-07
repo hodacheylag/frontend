@@ -1,0 +1,40 @@
+@import '../../styles/variables.scss';
+
+.reg-page {
+  &__form {
+    min-width: 450px;
+    min-height: 300px;
+    border-radius: 4px;
+    box-shadow: 0 0 6px 0px $color-underlay;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__title {
+    font-size: 24px;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__fields {
+    margin-bottom: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__error {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

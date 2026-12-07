@@ -1,12 +1,19 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { userReducer, clientsReducer, interactionsReducer, filesReducer } from './slices';
+import { 
+  userReducer, 
+  clientsReducer, 
+  interactionsReducer, 
+  filesReducer, 
+  administrationReducer 
+} from './slices';
 
 export const store = configureStore({
   reducer: {
     user: userReducer,
     clients: clientsReducer,
     interactions: interactionsReducer,
-    files: filesReducer
+    files: filesReducer,
+    administration: administrationReducer
   }
 });
 
