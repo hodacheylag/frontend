@@ -145,10 +145,13 @@ export const ClientDetailPage: FC = () => {
   };
 
   const deleteHandler = (interactionId: number) => {
-    if (window.confirm('Удалить взаимодействие?')) {
-      dispatch(deleteInteraction({ id: interactionId, clientId }));
-    }
-  };
+  if (window.confirm('Удалить взаимодействие? Все прикреплённые файлы также будут удалены.')) {
+    dispatch(deleteInteraction({ id: interactionId, clientId })).then(() => {
+      dispatch(getClientById(clientId)); 
+      dispatch(getClientInteractions(clientId));
+    });
+  }
+};
 
   // --- ФАЙЛЫ ---
   const openFileDialog = () => {
