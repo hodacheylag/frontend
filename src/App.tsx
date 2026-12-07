@@ -7,6 +7,7 @@ import { ClientsPage } from './pages/clients';
 import { ClientDetailPage } from './pages/clientDetail';
 import { AdministrationPage } from './pages/administration';
 import { RoutesPaths } from './constants/commonConstants';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import './styles/globalStyles.scss';
 
 export const App: React.FC = () => {
@@ -14,9 +15,35 @@ export const App: React.FC = () => {
     <Routes>
       <Route path={RoutesPaths.Login} element={<LoginPage />} />
       <Route path={RoutesPaths.Registration} element={<RegistrationPage />} />
-      <Route path={RoutesPaths.Clients} element={<ClientsPage />} />
-      <Route path={`${RoutesPaths.Clients}/:id`} element={<ClientDetailPage />} />
-      <Route path={RoutesPaths.Administration} element={<AdministrationPage />} />
+      
+      {/* Клиенты — доступны всем авторизованным ролям */}
+      <Route 
+        path={RoutesPaths.Clients} 
+        element={
+          <ProtectedRoute allowedRoles={['admin', 'manager', 'viewer']}>
+            <ClientsPage />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path={`${RoutesPaths.Clients}/:id`} 
+        element={
+          <ProtectedRoute allowedRoles={['admin', 'manager', 'viewer']}>
+            <ClientDetailPage />
+          </ProtectedRoute>
+        } 
+      />
+      
+      {/* Администрирование — только admin */}
+      <Route 
+        path={RoutesPaths.Administration} 
+        element={
+          <ProtectedRoute allowedRoles={['admin']}>
+            <AdministrationPage />
+          </ProtectedRoute>
+        } 
+      />
+      
       <Route path={RoutesPaths.NoPermissions} element={<NoPermissionsPage />} />
       <Route path="*" element={<LoginPage />} />
     </Routes>

@@ -26,14 +26,8 @@ export const ClientsPage: FC = () => {
   const [companyName, setCompanyName] = useState('');
 
   useEffect(() => {
-    if (!accessToken) {
-      navigate(`/${RoutesPaths.Login}`);
-    } else if (role === 'viewer') {
-      dispatch(getClients());
-    } else {
-      dispatch(getClients());
-    }
-  }, [accessToken, role, navigate, dispatch]);
+    dispatch(getClients());
+  }, [dispatch]);
 
   const clearFields = () => {
     setFullName('');

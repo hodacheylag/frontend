@@ -56,20 +56,10 @@ export const ClientDetailPage: FC = () => {
   const client = clients.find((c) => c.id === clientId);
 
   useEffect(() => {
-    if (!accessToken) {
-      navigate(`/${RoutesPaths.Login}`);
-      return;
-    }
-    if (clients.length === 0) {
-      dispatch(getClients());
-    }
     dispatch(getClientById(clientId));
     dispatch(getClientInteractions(clientId));
-
-    return () => {
-      dispatch(clearInteractions());
-    };
-  }, [accessToken, clientId, dispatch, navigate, clients.length]);
+    return () => { dispatch(clearInteractions()); };
+  }, [clientId, dispatch]);
 
   useEffect(() => {
     if (client?.files) {

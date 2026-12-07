@@ -17,13 +17,9 @@ export const LoginPage: FC = () => {
 
   useEffect(() => {
     if (accessToken) {
-      if (role === 'viewer' || !role) {
-        navigate(`/${RoutesPaths.NoPermissions}`);
-      } else {
-        navigate(`/${RoutesPaths.Clients}`);
-      }
+      navigate(`/${RoutesPaths.Clients}`);
     }
-  }, [accessToken, role, navigate]);
+  }, [accessToken, navigate]);
 
   const loginHandler = () => {
     dispatch(signIn({ login, password }));
