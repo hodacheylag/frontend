@@ -4,7 +4,6 @@ import { LoginPage } from './pages/login';
 import { RegistrationPage } from './pages/registration';
 import { NoPermissionsPage } from './pages/noPermissions';
 import { ClientsPage } from './pages/clients';
-import { ClientDetailPage } from './pages/clientDetail';
 import { AdministrationPage } from './pages/administration';
 import { RoutesPaths } from './constants/commonConstants';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -22,14 +21,6 @@ export const App: React.FC = () => {
         element={
           <ProtectedRoute allowedRoles={['admin', 'manager', 'viewer']}>
             <ClientsPage />
-          </ProtectedRoute>
-        } 
-      />
-      <Route 
-        path={`${RoutesPaths.Clients}/:id`} 
-        element={
-          <ProtectedRoute allowedRoles={['admin', 'manager', 'viewer']}>
-            <ClientDetailPage />
           </ProtectedRoute>
         } 
       />

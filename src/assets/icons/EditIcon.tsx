@@ -5,7 +5,7 @@ interface IconProps {
   height?: number | string;
   color?: string;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<SVGSVGElement>) => void;
 }
 
 export const EditIcon: FC<IconProps> = (props) => {

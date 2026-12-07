@@ -1,44 +1,110 @@
 @import '../../styles/variables.scss';
 
 .clients-page {
-  width: 100%;
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 120px); // 120px — высота шапки + отступы
   padding: 20px 0;
 
-  &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-  }
-
-  &__table {
-    width: 100%;
-    border-collapse: collapse;
+  &__list {
+    width: 350px;
+    min-width: 350px;
     background: $color-white;
+    border-radius: 8px;
     box-shadow: $shadow;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 
-    th, td {
-      padding: 12px;
-      text-align: left;
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
       border-bottom: 1px solid $color-dirtywhite;
+
+      h3 {
+        margin: 0;
+        font-size: 16px;
+      }
     }
 
-    th {
-      background: $color-dirtywhite;
-      font-weight: 600;
+    &-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 15px;
+      border-bottom: 1px solid $color-dirtywhite;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #f9f9f9;
+      }
+
+      &.active {
+        background: #e6f0ff;
+        border-left: 4px solid $color-blue;
+      }
+    }
+
+    &-actions {
+      display: flex;
+      gap: 8px;
     }
   }
 
-  &__actions {
+  &__details {
+    flex: 1;
+    background: $color-white;
+    border-radius: 8px;
+    box-shadow: $shadow;
+    padding: 20px;
+    overflow-y: auto;
     display: flex;
-    gap: 10px;
-    align-items: center;
+    flex-direction: column;
+    gap: 20px;
 
-    button {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 18px;
+    &-header {
+      h2 {
+        margin: 0 0 10px 0;
+        font-size: 22px;
+      }
     }
+
+    &-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14px;
+      color: $color-darkgrey;
+    }
+  }
+
+  &__block {
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 15px;
+
+    &-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+
+      h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+    }
+  }
+
+  &__empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: $color-lbl;
+    font-size: 18px;
   }
 }
