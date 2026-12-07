@@ -11,6 +11,7 @@ export interface Client {
   email: string;
   companyName: string;
   createdAt: string;
+  files?: ClientFile[];
 }
 
 export interface Interaction {

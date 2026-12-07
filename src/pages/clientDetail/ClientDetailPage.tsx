@@ -1,17 +1,26 @@
-import { FC, useEffect, useState } from 'react';
+import { FC, useEffect, useState, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Layout } from '../../components/layouts';
 import { InteractionList } from '../../components/interactionsList';
+import { FilesList } from '../../components/filesList';
 import { Button } from '../../components/button';
 import { Dialog } from '../../components/dialog';
 import { TextField } from '../../components/textField';
 import { useAppDispatch, useAppSelector } from '../../hooks/reduxToolkitHooks';
-import { getClientById } from '../../services/clientService'; 
-import { getClientInteractions, addInteraction, editInteraction, deleteInteraction } from '../../services';
-import { clearInteractions } from '../../store/slices';
+import { getClientById } from '../../services/clientService';
+import { 
+  getClientInteractions, 
+  addInteraction, 
+  editInteraction, 
+  deleteInteraction,
+  uploadFile,
+  deleteFile
+} from '../../services';
+import { clearInteractions, setFiles } from '../../store/slices';
 import { RoutesPaths } from '../../constants/commonConstants';
-import { Interaction } from '../../types/models';
+import { Interaction, ClientFile } from '../../types/models';
 import { format } from 'date-fns';
+import { FilesApi } from '../../api';
 import './clientDetailPageStyles.scss';
 
 export const ClientDetailPage: FC = () => {
@@ -20,9 +29,12 @@ export const ClientDetailPage: FC = () => {
 
   const { clients } = useAppSelector((state) => state.clients);
   const { interactions } = useAppSelector((state) => state.interactions);
+  const { files } = useAppSelector((state) => state.files);
   const { role, accessToken } = useAppSelector((state) => state.user);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+
+  const fileInputRef = useRef<HTMLInputElement>(null); // <-- useRef теперь внутри компонента
 
   const [showDialog, setShowDialog] = useState(false);
   const [actionMode, setActionMode] = useState<'create' | 'edit'>('create');
@@ -41,10 +53,18 @@ export const ClientDetailPage: FC = () => {
       return;
     }
     dispatch(getClientInteractions(clientId));
+    // Загружаем данные клиента, чтобы получить актуальный список файлов
+    dispatch(getClientById(clientId));
     return () => {
       dispatch(clearInteractions());
     };
   }, [accessToken, clientId, dispatch, navigate]);
+
+  useEffect(() => {
+    if (client?.files) {
+      dispatch(setFiles(client.files));
+    }
+  }, [client, dispatch]);
 
   const clearFields = () => {
     setType('Звонок');
@@ -101,6 +121,46 @@ export const ClientDetailPage: FC = () => {
     }
   };
 
+  // --- ФАЙЛЫ ---
+  const uploadFileHandler = () => {
+    fileInputRef.current?.click();
+  };
+
+  const fileSelectHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+    console.log('fileSelectHandler сработал, файл:', e.target.files?.[0]);
+    const file = e.target.files?.[0];
+    if (file) {
+      dispatch(uploadFile({ clientId, file })).then(() => {
+        dispatch(getClientById(clientId)); // обновляем клиента, чтобы получить новые файлы
+      });
+      e.target.value = '';
+    }
+  };
+
+  const downloadFileHandler = async (fileId: number, displayName: string) => {
+    try {
+      const blob = await FilesApi.downloadFile(fileId);
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', displayName);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Ошибка скачивания', error);
+    }
+  };
+
+  const deleteFileHandler = (fileId: number) => {
+    if (window.confirm('Удалить файл?')) {
+      dispatch(deleteFile(fileId)).then(() => {
+        dispatch(getClientById(clientId));
+      });
+    }
+  };
+
   const canEdit = role === 'admin' || role === 'manager';
 
   if (!client) {
@@ -133,6 +193,26 @@ export const ClientDetailPage: FC = () => {
           onDelete={deleteHandler}
           canEdit={canEdit}
         />
+
+        {/* --- БЛОК ФАЙЛОВ --- */}
+        <div className="client-detail__files">
+          <div className="client-detail__header">
+            <h3>Файлы</h3>
+            {canEdit && <Button text="Загрузить файл" onClick={uploadFileHandler} type="primary" />}
+          </div>
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={fileSelectHandler}
+            style={{ display: 'none' }}
+          />
+          <FilesList
+            filesList={files}
+            onDownload={downloadFileHandler}
+            onDelete={deleteFileHandler}
+            canDelete={role === 'admin'}
+          />
+        </div>
 
         <Dialog
           title={actionMode === 'create' ? 'Добавить взаимодействие' : 'Редактировать взаимодействие'}
