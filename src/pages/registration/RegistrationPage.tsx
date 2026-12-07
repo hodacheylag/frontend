@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { WidgetLayout } from '../../components/layouts';
 import { TextField } from '../../components/textField';
 import { Button } from '../../components/button';
-import { DropDown } from '../../components/dropDown';
 import { RoutesPaths } from '../../constants/commonConstants';
 import { useAppDispatch, useAppSelector } from '../../hooks/reduxToolkitHooks';
 import { signUp } from '../../services';
@@ -13,7 +12,6 @@ export const RegistrationPage: FC = () => {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [repeatPassword, setRepeatPassword] = useState('');
-  const [role, setRole] = useState('viewer'); // по умолчанию viewer
   const [error, setError] = useState('');
 
   const dispatch = useAppDispatch();
@@ -23,7 +21,6 @@ export const RegistrationPage: FC = () => {
   const registrationHandler = () => {
     setError('');
 
-    // Валидация на фронтенде
     if (!login || !password) {
       setError('Заполните логин и пароль');
       return;
@@ -33,7 +30,8 @@ export const RegistrationPage: FC = () => {
       return;
     }
 
-    dispatch(signUp({ login, password, role })).then((res) => {
+    // Всегда регистрируем как viewer
+    dispatch(signUp({ login, password, role: 'viewer' })).then((res) => {
       if (res.meta.requestStatus === 'fulfilled') {
         navigate(`/${RoutesPaths.Login}`);
       }
@@ -65,15 +63,6 @@ export const RegistrationPage: FC = () => {
             value={repeatPassword}
             type="password"
             onChange={setRepeatPassword}
-          />
-          <DropDown
-            label="Роль"
-            items={[
-              { text: 'Пользователь (viewer)', value: 'viewer' },
-              { text: 'Менеджер (manager)', value: 'manager' },
-              { text: 'Администратор (admin)', value: 'admin' }
-            ]}
-            selectedChanged={(val) => setRole(val)}
           />
           {(error || userError) && (
             <span className="reg-page__error">{error || userError}</span>
