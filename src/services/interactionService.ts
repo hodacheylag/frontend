@@ -17,12 +17,12 @@ export const getClientInteractions = createAsyncThunk<Interaction[], number, Asy
   }
 );
 
-export const addInteraction = createAsyncThunk<Interaction[], AddInteractionRequestDto, AsyncThunkOptions>(
+export const addInteraction = createAsyncThunk<Interaction, AddInteractionRequestDto, AsyncThunkOptions>(
   `${NAMESPACE}/addInteraction`,
   async (data, { rejectWithValue }) => {
     try {
-      await InteractionsApi.addInteraction(data);
-      return await InteractionsApi.getClientInteractions(data.clientId);
+      // Возвращаем созданное взаимодействие
+      return await InteractionsApi.addInteraction(data);
     } catch (error) {
       return rejectWithValue((error as Error).message);
     }

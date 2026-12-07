@@ -32,7 +32,7 @@ const interactionsSlice = createSlice({
         state.interactionsError = undefined;
       })
       .addCase(addInteraction.fulfilled, (state, action) => {
-        state.interactions = action.payload;
+        state.interactions.push(action.payload); // <-- добавляем, а не заменяем
         state.loading = false;
       })
       .addCase(editInteraction.fulfilled, (state, action) => {

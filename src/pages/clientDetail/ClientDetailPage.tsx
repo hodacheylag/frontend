@@ -6,9 +6,9 @@ import { FilesList } from '../../components/filesList';
 import { Button } from '../../components/button';
 import { Dialog } from '../../components/dialog';
 import { TextField } from '../../components/textField';
-// import { DropDown } from '../../components/dropDown'; // <-- если создал DropDown
+import { DropDown } from '../../components/dropDown';
 import { useAppDispatch, useAppSelector } from '../../hooks/reduxToolkitHooks';
-import { getClientById, getClients } from '../../services/clientService'; // <-- добавил getClients
+import { getClientById, getClients } from '../../services/clientService';
 import { 
   getClientInteractions, 
   addInteraction, 
@@ -35,17 +35,23 @@ export const ClientDetailPage: FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  // Refs
+  const dialogFileInputRef = useRef<HTMLInputElement>(null); // для формы взаимодействия
+  const fileUploadInputRef = useRef<HTMLInputElement>(null); // для отдельного диалога файла
 
+  // Состояния для взаимодействий
   const [showDialog, setShowDialog] = useState(false);
   const [actionMode, setActionMode] = useState<'create' | 'edit'>('create');
   const [selectedInteraction, setSelectedInteraction] = useState<Interaction | null>(null);
-  const [selectedInteractionId, setSelectedInteractionId] = useState<number | null>(null); // <-- для привязки файла
-
   const [type, setType] = useState('Звонок');
   const [description, setDescription] = useState('');
   const [result, setResult] = useState('');
   const [interactionDate, setInteractionDate] = useState(new Date().toISOString().slice(0, 16));
+  const [dialogFiles, setDialogFiles] = useState<File[]>([]);
+
+  // Состояния для диалога загрузки отдельного файла
+  const [showFileDialog, setShowFileDialog] = useState(false);
+  const [fileDialogInteractionId, setFileDialogInteractionId] = useState<number | null>(null);
 
   const client = clients.find((c) => c.id === clientId);
 
@@ -54,7 +60,6 @@ export const ClientDetailPage: FC = () => {
       navigate(`/${RoutesPaths.Login}`);
       return;
     }
-    // Загружаем клиентов, если их ещё нет
     if (clients.length === 0) {
       dispatch(getClients());
     }
@@ -72,12 +77,14 @@ export const ClientDetailPage: FC = () => {
     }
   }, [client, dispatch]);
 
+  // --- ВЗАИМОДЕЙСТВИЯ ---
   const clearFields = () => {
     setType('Звонок');
     setDescription('');
     setResult('');
     setInteractionDate(new Date().toISOString().slice(0, 16));
     setSelectedInteraction(null);
+    setDialogFiles([]);
   };
 
   const openCreateDialog = () => {
@@ -93,6 +100,7 @@ export const ClientDetailPage: FC = () => {
     setDescription(interaction.description);
     setResult(interaction.result);
     setInteractionDate(interaction.interactionDate.slice(0, 16));
+    setDialogFiles([]);
     setShowDialog(true);
   };
 
@@ -101,24 +109,39 @@ export const ClientDetailPage: FC = () => {
     clearFields();
   };
 
-  const saveHandler = () => {
+  const dialogFileSelectHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    setDialogFiles((prev) => [...prev, ...files]);
+    e.target.value = '';
+  };
+
+  const saveHandler = async () => {
     const isoDate = new Date(interactionDate).toISOString();
-    if (actionMode === 'create') {
-      dispatch(addInteraction({
-        clientId,
-        type,
-        description,
-        result,
-        interactionDate: isoDate
-      }));
-    } else if (selectedInteraction) {
-      dispatch(editInteraction({
-        id: selectedInteraction.id,
-        clientId,
-        data: { type, description, result, interactionDate: isoDate }
-      }));
+    try {
+      if (actionMode === 'create') {
+        const createdInteraction = await dispatch(addInteraction({
+          clientId, type, description, result, interactionDate: isoDate
+        })).unwrap();
+
+        if (createdInteraction && dialogFiles.length > 0) {
+          for (const file of dialogFiles) {
+            await dispatch(uploadFile({ clientId, file, interactionId: createdInteraction.id }));
+          }
+        }
+      } else if (selectedInteraction) {
+        await dispatch(editInteraction({
+          id: selectedInteraction.id,
+          clientId,
+          data: { type, description, result, interactionDate: isoDate }
+        }));
+      }
+      dispatch(getClientById(clientId));
+      dispatch(getClientInteractions(clientId));
+      closeDialog();
+    } catch (error) {
+      console.error('Ошибка при сохранении:', error);
+      alert('Не удалось сохранить взаимодействие');
     }
-    closeDialog();
   };
 
   const deleteHandler = (interactionId: number) => {
@@ -128,19 +151,26 @@ export const ClientDetailPage: FC = () => {
   };
 
   // --- ФАЙЛЫ ---
-  const uploadFileHandler = () => {
-    fileInputRef.current?.click();
+  const openFileDialog = () => {
+    setFileDialogInteractionId(null);
+    setShowFileDialog(true);
   };
 
-  const fileSelectHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const closeFileDialog = () => {
+    setShowFileDialog(false);
+    setFileDialogInteractionId(null);
+  };
+
+  const fileUploadSelectHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       dispatch(uploadFile({ 
         clientId, 
         file, 
-        interactionId: selectedInteractionId // <-- передаем выбранное взаимодействие
+        interactionId: fileDialogInteractionId 
       })).then(() => {
         dispatch(getClientById(clientId));
+        closeFileDialog();
       });
       e.target.value = '';
     }
@@ -184,6 +214,7 @@ export const ClientDetailPage: FC = () => {
     <Layout title={`Клиент: ${client.fullName}`}>
       <div className="client-detail">
         <Button text="Назад к списку" onClick={() => navigate(`/${RoutesPaths.Clients}`)} />
+        
         <div className="client-detail__info">
           <p><strong>Телефон:</strong> {client.phone}</p>
           <p><strong>Email:</strong> {client.email}</p>
@@ -207,25 +238,9 @@ export const ClientDetailPage: FC = () => {
         <div className="client-detail__files">
           <div className="client-detail__header">
             <h3>Файлы</h3>
-            {canEdit && <Button text="Загрузить файл" onClick={uploadFileHandler} type="primary" />}
+            {canEdit && <Button text="Загрузить файл" onClick={openFileDialog} type="primary" />}
           </div>
 
-          {/* Выбор взаимодействия для привязки файла
-          <DropDown
-            label="Привязать к взаимодействию (необязательно)"
-            items={interactions.map((i) => ({
-              text: `${i.type} — ${format(new Date(i.interactionDate), 'dd.MM.yyyy HH:mm')}`,
-              value: i.id.toString()
-            }))}
-            selectedChanged={(val) => setSelectedInteractionId(val ? Number(val) : null)}
-          /> */}
-
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={fileSelectHandler}
-            style={{ display: 'none' }}
-          />
           <FilesList
             filesList={files}
             onDownload={downloadFileHandler}
@@ -234,6 +249,7 @@ export const ClientDetailPage: FC = () => {
           />
         </div>
 
+        {/* --- ДИАЛОГ ВЗАИМОДЕЙСТВИЯ --- */}
         <Dialog
           title={actionMode === 'create' ? 'Добавить взаимодействие' : 'Редактировать взаимодействие'}
           open={showDialog}
@@ -244,7 +260,57 @@ export const ClientDetailPage: FC = () => {
           <TextField labelText="Описание" value={description} onChange={setDescription} />
           <TextField labelText="Результат" value={result} onChange={setResult} />
           <TextField labelText="Дата и время" type="datetime-local" value={interactionDate} onChange={setInteractionDate} />
+          
+          <div className="dialog-files">
+            <Button 
+              text="Прикрепить файлы" 
+              type="secondary" 
+              onClick={() => dialogFileInputRef.current?.click()} 
+            />
+            {dialogFiles.length > 0 && (
+              <ul className="dialog-files__list">
+                {dialogFiles.map((f, idx) => (
+                  <li key={idx}>{f.name}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </Dialog>
+
+        {/* --- ДИАЛОГ ЗАГРУЗКИ ОТДЕЛЬНОГО ФАЙЛА --- */}
+        <Dialog
+          title="Загрузить файл"
+          open={showFileDialog}
+          onCancel={closeFileDialog}
+          onSave={() => fileUploadInputRef.current?.click()}
+        >
+          <DropDown
+            label="Привязать к взаимодействию (необязательно)"
+            items={interactions.map((i) => ({
+              text: `${i.type} — ${format(new Date(i.interactionDate), 'dd.MM.yyyy HH:mm')}`,
+              value: i.id.toString()
+            }))}
+            selectedChanged={(val) => setFileDialogInteractionId(val ? Number(val) : null)}
+          />
+          <p style={{ fontSize: '12px', color: '#888' }}>
+            Нажмите «Сохранить» — откроется окно выбора файла. Файл загрузится сразу после выбора.
+          </p>
+        </Dialog>
+
+        {/* --- СКРЫТЫЕ ИНПУТЫ (ВНЕ DIALOG) --- */}
+        <input
+          type="file"
+          ref={dialogFileInputRef}
+          onChange={dialogFileSelectHandler}
+          multiple
+          style={{ display: 'none' }}
+        />
+        <input
+          type="file"
+          ref={fileUploadInputRef}
+          onChange={fileUploadSelectHandler}
+          style={{ display: 'none' }}
+        />
       </div>
     </Layout>
   );

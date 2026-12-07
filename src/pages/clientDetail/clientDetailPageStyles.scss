@@ -26,3 +26,34 @@
     margin: 20px 0;
   }
 }
+
+.dialog-files {
+  margin-top: 10px;
+
+  &__label {
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  &__btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+  }
+
+  &__list {
+    margin-top: 8px;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #555;
+  }
+}
