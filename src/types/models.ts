@@ -21,3 +21,12 @@ export interface Interaction {
   result: string;
   interactionDate: string;
 }
+
+export interface ClientFile {
+  id: number;
+  clientId: number;
+  interactionId?: number | null;
+  displayName: string;
+  systemName: string;
+  uploadedAt: string;
+}
