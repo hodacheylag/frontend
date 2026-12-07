@@ -1,0 +1,43 @@
+@import '../../styles/variables.scss';
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  background: $color-underlay;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  &__paper {
+    padding: 20px;
+    min-width: 400px;
+    min-height: 150px;
+    background: $color-white;
+    border-radius: 4px;
+    box-shadow: $shadow;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__header {
+    border-bottom: 1px solid $color-dirtywhite;
+    margin: 0;
+    padding: 10px 0;
+    text-align: center;
+    color: $color-baseblack;
+  }
+
+  &__body {
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  &__footer {
+    display: flex;
+    gap: 10px;
+  }
+}

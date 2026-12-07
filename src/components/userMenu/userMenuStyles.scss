@@ -1,0 +1,45 @@
+@import '../../styles/variables.scss';
+
+.user-menu {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+
+  &__menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: $color-white;
+    color: $color-darkgrey;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: max-content;
+    max-width: 400px;
+    box-shadow: $shadow;
+    z-index: 9999;
+  }
+
+  &__menu-item {
+    cursor: pointer;
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__underlay {
+    position: fixed;
+    inset: 0;
+    background: $color-underlay;
+    z-index: 9998;
+  }
+}

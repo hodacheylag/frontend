@@ -1,0 +1,43 @@
+@import '../../styles/variables.scss';
+
+.clients-page {
+  width: 100%;
+  padding: 20px 0;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    background: $color-white;
+    box-shadow: $shadow;
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid $color-dirtywhite;
+    }
+
+    th {
+      background: $color-dirtywhite;
+      font-weight: 600;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+    }
+  }
+}

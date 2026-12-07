@@ -14,3 +14,17 @@ export interface RegistrationRequestDto {
   password: string;
   role: string;
 }
+
+export interface AddClientRequestDto {
+  fullName: string;
+  phone: string;
+  email: string;
+  companyName: string;
+}
+
+export interface UpdateClientRequestDto {
+  fullName: string;
+  phone: string;
+  email: string;
+  companyName: string;
+}
