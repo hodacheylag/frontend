@@ -227,7 +227,7 @@ export const ClientDetailPage: FC = () => {
           canEdit={canEdit}
         />
 
-        {/* --- БЛОК ФАЙЛОВ --- */}
+        {/* --- ФАЙЛЫ --- */}
         <div className="client-detail__files">
           <div className="client-detail__header">
             <h3>Файлы</h3>
@@ -238,11 +238,11 @@ export const ClientDetailPage: FC = () => {
             filesList={files}
             onDownload={downloadFileHandler}
             onDelete={deleteFileHandler}
-            canDelete={role === 'admin'}
+            canDelete={role === 'admin' || role === 'manager'}
           />
         </div>
 
-        {/* --- ДИАЛОГ ВЗАИМОДЕЙСТВИЯ --- */}
+        {/* --- ДИАЛОГ взаимодействия --- */}
         <Dialog
           title={actionMode === 'create' ? 'Добавить взаимодействие' : 'Редактировать взаимодействие'}
           open={showDialog}
@@ -270,7 +270,6 @@ export const ClientDetailPage: FC = () => {
           </div>
         </Dialog>
 
-        {/* --- ДИАЛОГ ЗАГРУЗКИ ОТДЕЛЬНОГО ФАЙЛА --- */}
         <Dialog
           title="Загрузить файл"
           open={showFileDialog}
