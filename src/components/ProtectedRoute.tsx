@@ -10,12 +10,10 @@ interface ProtectedRouteProps extends PropsWithChildren {
 export const ProtectedRoute: FC<ProtectedRouteProps> = ({ children, allowedRoles }) => {
   const { accessToken, role } = useAppSelector((state) => state.user);
 
-  // Если нет токена — на страницу "Нет прав" (или на логин)
   if (!accessToken) {
-    return <Navigate to={`/${RoutesPaths.NoPermissions}`} replace />;
+    return <Navigate to={`/${RoutesPaths.Login}`} replace />;
   }
 
-  // Если роль не входит в разрешённые — на страницу "Нет прав"
   if (allowedRoles && role && !allowedRoles.includes(role as any)) {
     return <Navigate to={`/${RoutesPaths.NoPermissions}`} replace />;
   }
