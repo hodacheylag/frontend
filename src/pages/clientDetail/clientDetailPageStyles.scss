@@ -1,0 +1,28 @@
+@import '../../styles/variables.scss';
+
+.client-detail {
+  padding: 20px 0;
+
+  &__info {
+    background: $color-white;
+    padding: 15px;
+    border-radius: 4px;
+    box-shadow: $shadow;
+    margin: 15px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    p {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+  }
+}

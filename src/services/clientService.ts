@@ -52,3 +52,14 @@ export const deleteClient = createAsyncThunk<Client[], number, AsyncThunkOptions
     }
   }
 );
+
+export const getClientById = createAsyncThunk<Client, number, AsyncThunkOptions>(
+  `${NAMESPACE}/getClientById`,
+  async (id, { rejectWithValue }) => {
+    try {
+      return await ClientsApi.getClientById(id);
+    } catch (error) {
+      return rejectWithValue((error as Error).message);
+    }
+  }
+);

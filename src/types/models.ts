@@ -12,3 +12,12 @@ export interface Client {
   companyName: string;
   createdAt: string;
 }
+
+export interface Interaction {
+  id: number;
+  clientId: number;
+  type: string;
+  description: string;
+  result: string;
+  interactionDate: string;
+}

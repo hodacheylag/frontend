@@ -28,3 +28,18 @@ export interface UpdateClientRequestDto {
   email: string;
   companyName: string;
 }
+
+export interface AddInteractionRequestDto {
+  clientId: number;
+  type: string;
+  description: string;
+  result: string;
+  interactionDate: string; // ISO string
+}
+
+export interface UpdateInteractionRequestDto {
+  type: string;
+  description: string;
+  result: string;
+  interactionDate: string;
+}

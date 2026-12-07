@@ -118,6 +118,7 @@ export const ClientsPage: FC = () => {
                 <td>{client.companyName}</td>
                 <td>
                   <div className="clients-page__actions">
+                    <button onClick={() => navigate(`/${RoutesPaths.Clients}/${client.id}`)}>👁️</button>
                     {canEdit && (
                       <button onClick={() => openEditDialog(client)}>✏️</button>
                     )}
