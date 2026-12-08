@@ -1,1 +1,1 @@
-export { InteractionList } from './InteractionList';
+export { InteractionsList } from './InteractionsList';
