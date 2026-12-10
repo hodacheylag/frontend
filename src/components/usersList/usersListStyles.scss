@@ -3,27 +3,42 @@
 .users-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-
+  gap: 0; 
+  
   &__empty {
     color: $color-lbl;
     font-style: italic;
+    padding: 10px 0;
   }
 
   &__item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px;
-    background: $color-white;
-    box-shadow: $shadow;
-    border-radius: 4px;
+    padding: 12px 0; 
+    background: transparent; 
+    border-radius: 0; 
+    box-shadow: none; 
+    border-bottom: 1px solid $color-dirtywhite; 
+    transition: background 0.2s;
+
+    &:hover {
+      background: #f9f9f9; 
+    }
+
+    &:last-child {
+      border-bottom: none; 
+    }
   }
 
   &__info {
     display: flex;
-    gap: 20px;
-    font-size: 14px;
+    gap: 30px;
+    font-size: 15px;
+
+    strong {
+      color: $color-darkgrey;
+    }
   }
 
   &__actions {

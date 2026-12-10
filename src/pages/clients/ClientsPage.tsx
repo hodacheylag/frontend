@@ -290,11 +290,11 @@ export const ClientsPage: FC = () => {
                   const inter = interactions.find(i => i.id === id);
                   setSelectedInteraction(inter || null);
                 }}
-                onItemEdit={(id) => {
+                onItemEdit={canEdit ? (id) => {
                   const inter = interactions.find(i => i.id === id);
                   if (inter) openEditInteractionDialog(inter);
-                }}
-                onItemDelete={deleteInteractionHandler}
+                } : undefined}
+                onItemDelete={role === 'admin' ? deleteInteractionHandler : undefined}
                 selectedInteractionId={selectedInteraction?.id}
               />
             </>

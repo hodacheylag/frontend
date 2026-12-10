@@ -34,7 +34,7 @@ export interface AddInteractionRequestDto {
   type: string;
   description: string;
   result: string;
-  interactionDate: string; // ISO string
+  interactionDate: string; 
 }
 
 export interface UpdateInteractionRequestDto {

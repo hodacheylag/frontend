@@ -35,5 +35,6 @@ export interface ClientFile {
 export interface UserDto {
   id: number;
   login: string;
+  // password :string;
   role: 'admin' | 'manager' | 'viewer';
 }
