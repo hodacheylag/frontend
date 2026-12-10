@@ -11,7 +11,7 @@ export const DropDown: FC<DropDownProps> = ({ items, label, selectedChanged, cla
     <div className={`drop-down ${className || ''}`}>
       {label && <label className="drop-down__lbl">{label}</label>}
       <select className="drop-down__select" onChange={changeHandler}>
-        <option value="">-- Не привязывать --</option>
+        <option value="">- Не выбран -</option>
         {items.map((item, idx) => (
           <option key={idx} value={item.value}>{item.text}</option>
         ))}
